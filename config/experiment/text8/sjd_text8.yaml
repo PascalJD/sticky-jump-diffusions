@@ -1,0 +1,27 @@
+# SJD experiment bundle for text8.
+defaults:
+  - /dataset: text8_char_128
+  - /model/sjd@model: sjd_text8
+  - /optim: adamw_text8
+  - /runtime: default
+  - /forward/beta: vp_linear
+  - /forward/hazard: poly_alpha        # linear survival S(t)=1-t
+  - /forward/hazard_weighting: none    # fixed w=1, not learned (objective=ce)
+  - /forward/jump: vp_matched          # eta=1.0 -> VP-matched continuous channel
+  - /forward/blur: gaussian_1d
+  - /sampler/text8@sampler: sjd_text8
+  - /eval@_global_.eval: text8
+  - /training: sjd_text8
+  - _self_
+
+forward:
+  hazard:
+    p: 1.0                             # pin linear survival explicitly
+  blur:
+    sigma: 1.5
+
+task:
+  name: text8_sjd
+
+wandb:
+  run_name: sjd_text8_fixed_baseline

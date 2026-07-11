@@ -1,0 +1,9 @@
+name: sticky
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.10
+  - pip>=23.3
+  - pip:
+      # For CUDA 12 GPUs, replace the jax pin from requirements.txt with:
+      #   jax[cuda12]==0.4.38
+      - -r requirements.txt

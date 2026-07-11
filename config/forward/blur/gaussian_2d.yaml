@@ -1,0 +1,4 @@
+enabled: true
+kind: gaussian_2d
+sigma: 1.0
+blur_space: value

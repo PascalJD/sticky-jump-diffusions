@@ -1,0 +1,22 @@
+# Canonical board-level SJD Sudoku experiment with eval-driven sampler comparisons.
+defaults:
+  - /dataset: sudoku_shah_board
+  - /model/sjd@model: sjd_sudoku
+  - /optim: adamw_sudoku
+  - /runtime: default
+  - /forward/beta: vp_linear
+  - /forward/hazard: poly_alpha
+  - /forward/hazard_weighting: none
+  - /forward/jump: vp_matched
+  - /forward/blur: sudoku_constraint
+  - /sampler/sudoku@sampler: sjd_sudoku
+  - /eval@_global_.eval: sudoku_sjd
+  - /training: sudoku_sjd
+  - _self_
+
+task:
+  name: sudoku_sjd
+
+dataset:
+  batch_size: 128
+  eval_batch_size: 128

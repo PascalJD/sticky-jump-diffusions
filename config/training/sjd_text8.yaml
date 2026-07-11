@@ -1,0 +1,29 @@
+defaults:
+  - base
+  - _self_
+
+name: sjd_text8
+
+num_train_steps: 40000
+num_train_epochs: 0
+
+num_microbatches: 4
+
+checkpoint_keep: 3
+log_every_steps: 500
+eval_every_steps: 5000
+checkpoint_every_steps: 5000
+log_images_every_steps: 0
+
+best_checkpoint_metric: eval/loss
+best_checkpoint_mode: min
+
+sample_timesteps: ${..sampler.n_steps}
+
+log_state_dependency: true
+state_dep_log_ratio_clip: ${..sampler.log_ratio_clip}
+
+# MDM-style variance reduction (Kingma et al. antithetic time sampling with
+# the alpha-derivative importance weight).
+time_sampling: antithetic
+loss_weighting: alpha_deriv

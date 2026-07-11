@@ -1,0 +1,21 @@
+# MD4 UNet backbone for CIFAR-10 (google-deepmind/md4 defaults: the UNet5D
+# image-token backbone with feature_dim 128, 32 layers, no DiT stack).
+feature_dim: 128
+n_layers: 32
+n_dit_layers: 0
+dit_num_heads: 12
+dit_hidden_size: 768
+dropout_rate: 0.0
+
+sequence_backbone: auto
+image_backbone: auto
+
+ch_mult: [1]
+
+num_heads: 12
+use_attn_dropout: true
+mlp_type: swiglu
+depth_scaled_init: false
+cond_type: adaln
+outside_embed: false
+model_sharding: false

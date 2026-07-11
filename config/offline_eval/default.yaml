@@ -1,0 +1,17 @@
+# Offline checkpoint-evaluation options.
+checkpoint_dir: null
+run_dir: null
+checkpoint_source: best
+checkpoint_step: null
+use_ema: true
+force_fid: true
+force_is: true
+sample_timesteps: null
+use_run_config: false
+jump_eta: null
+logit_temperature: null
+sampler_probe_batches: 0
+sampler_probe_batch_size: null
+sampler_probe_seed_offset: 777777
+output_path: offline_eval_metrics.json
+sampler_overrides: {}

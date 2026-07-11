@@ -1,0 +1,12 @@
+defaults:
+  - transform: default
+  - _self_
+
+# Frozen sinusoidal pixel-value anchor table for CIFAR-10 value-space blur:
+# row v is the fixed embedding E(v) = [sin(2*pi*f*v/255), cos(2*pi*f*v/255)]
+# for f = 1..4 (dim 8, ||row|| = 2). Generate with tools/gen_cifar_sin8.py.
+family: pretrained
+dim: 8
+learnable: false
+normalize_at_use: false
+pretrained_path: data/anchors/cifar_sin8.npz

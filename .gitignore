@@ -1,0 +1,44 @@
+# Data, run outputs, and generated artifacts
+/data/
+/outputs/
+/checkpoints/
+/metrics/
+*.pt
+*.ckpt
+*.pth
+*.npz
+*.out
+*.err
+*.log
+wandb/
+!config/wandb/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+
+# Environments
+.env
+.envrc
+.venv/
+venv/
+env/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+__MACOSX/

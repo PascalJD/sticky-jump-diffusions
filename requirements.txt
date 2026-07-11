@@ -1,0 +1,16 @@
+# Pinned runtime dependencies (CPU JAX; for CUDA 12 GPUs install
+# jax[cuda12]==0.4.38 instead of the bare jax pin).
+jax==0.4.38
+flax==0.10.2
+optax==0.2.4
+numpy==1.26.4
+hydra-core==1.3.2
+omegaconf==2.3.0
+tensorflow==2.18.0
+tensorflow-datasets==4.9.10
+# tfds pulls a protobuf-6 tensorflow-metadata by default, which conflicts
+# with the protobuf 5.x runtime pinned by tensorflow 2.18.
+tensorflow-metadata==1.16.1
+matplotlib==3.8.4
+requests==2.34.2
+wandb==0.28.0

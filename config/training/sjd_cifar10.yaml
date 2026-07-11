@@ -1,0 +1,12 @@
+defaults:
+  - base
+  - _self_
+
+name: sjd_cifar10
+
+checkpoint_keep: 5
+
+sample_timesteps: ${..sampler.n_steps}
+
+log_state_dependency: true
+state_dep_log_ratio_clip: ${..sampler.log_ratio_clip}

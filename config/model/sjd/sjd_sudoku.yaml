@@ -1,0 +1,15 @@
+defaults:
+  - /model/backbone@_here_: gpt2_like_sudoku_6m
+  - /model/anchor@anchor: normal_normalized
+  - _self_
+
+# Board-level SJD model for Sudoku (board setup from Shah et al.).
+name: sjd
+
+num_heads: 12
+use_attn_dropout: true
+mlp_type: gelu
+depth_scaled_init: false
+cond_type: adaln
+time_features: t
+model_sharding: false

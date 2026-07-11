@@ -1,0 +1,12 @@
+# Root Hydra config used by the training entrypoint.
+defaults:
+  - experiment: sudoku/sjd_sudoku
+  - hydra: default
+  - wandb: default
+  - _self_
+
+# Top-level seed placeholder (training uses experiment.training.seed).
+seed: 0
+
+training:
+  max_steps: 200000

@@ -1,0 +1,7 @@
+# Anchor-agnostic hazard (default): lambda_t(a) = beta(t).
+mode: none
+enabled: false
+log_w_path: null
+smoothing_alpha: 1.0
+normalize_mean: true
+clip: [0.1, 10.0]

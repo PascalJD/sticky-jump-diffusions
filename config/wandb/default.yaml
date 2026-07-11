@@ -1,0 +1,16 @@
+# Weights & Biases logging defaults.
+
+# Global switch. Off by default; enable with wandb.enabled=true.
+enabled: false
+
+# Run metadata. Set entity/project to your own before enabling.
+project: sticky-jump-diffusions
+entity: null
+run_name: null
+tags: []
+
+# Logging backend:
+#   online   -> sync immediately
+#   offline  -> store locally for later sync
+#   disabled -> no-op even if enabled=true
+mode: online

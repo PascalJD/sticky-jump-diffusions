@@ -1,0 +1,27 @@
+# CIFAR-10 discrete-token dataset settings.
+name: cifar10_discrete
+data_dir: data/cifar10
+tfds_name: cifar10
+train_split: train
+eval_split: test
+include_label: auto
+
+# Global batch sizes (for single-device and pmap paths).
+batch_size: 512
+eval_batch_size: 512
+
+# Optional per-device override used for parameter initialization.
+per_device_batch_size: -1
+
+data_shape: [32, 32, 3]
+vocab_size: 256
+num_classes: -1  # unconditional by default (set to 10 for class-conditional)
+
+# Pixel-preserving augmentation: random 90-degree rotations
+# and horizontal flips, applied per training example with probability 15%.
+augment:
+  enabled: false
+  prob: 0.15
+  rotate: true
+  hflip: true
+  eval: false
