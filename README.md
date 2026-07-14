@@ -1,6 +1,10 @@
 # Sticky Jump Diffusions
 
-Reference implementation for the paper **"Sticky Jump Diffusions: A Unifying View of Masked, Continuous, and Hybrid Diffusion"** ([arXiv:XXXX.XXXXX](https://arxiv.org/abs/XXXX.XXXXX)). Sticky Jump Diffusions (SJDs) are continuous-time Markov processes on R^d whose discrete anchors are the token embeddings: in forward time, anchors release their mass at a hazard rate and diffuse in the ambient space; the time reversal couples a score-driven SDE with a sticky jump kernel whose rate and destination are fixed by flux balance. A single denoising classifier trained by plain cross-entropy supplies both the score and the per-anchor reverse hazards (Denoising Hazard Matching). This repo contains the SJD implementation together with the paper's three experiments — CIFAR-10, Text8, and Sudoku — and the discrete/continuous baselines trained under the same harness (MD4, MDLM, DDPM, Bit Diffusion).
+Reference implementation for the paper **"Sticky Jump Diffusions: A Unifying View of Masked, Continuous, and Hybrid Diffusion"** ([arXiv:2607.10951](https://arxiv.org/abs/2607.10951)). Sticky Jump Diffusions (SJDs) are continuous-time Markov processes on R^d whose discrete anchors are the token embeddings: in forward time, anchors release their mass at a hazard rate and diffuse in the ambient space; the time reversal couples a score-driven SDE with a sticky jump kernel whose rate and destination are fixed by flux balance. A single denoising classifier trained by plain cross-entropy supplies both the score and the per-anchor reverse hazards (Denoising Hazard Matching). This repo contains the SJD implementation together with the paper's three experiments — CIFAR-10, Text8, and Sudoku — and the discrete/continuous baselines trained under the same harness (MD4, MDLM, DDPM, Bit Diffusion).
+
+![Reverse-time trajectories for masked diffusion, continuous diffusion, and Sticky Jump Diffusion against the data PMF.](assets/diffusion_comparison.png)
+
+Unlike masked diffusion, SJD follows continuous score gradients through the ambient space; unlike continuous diffusion, its sticky jumps snap mass onto the discrete anchors, so it outputs exact tokens without a final projection step.
 
 ## Installation
 
@@ -83,7 +87,7 @@ python -m sticky.cli.eval_checkpoint experiment=cifar10/sjd_cifar10 \
 @article{jutrasdube2026sticky,
   title   = {Sticky Jump Diffusions: A Unifying View of Masked, Continuous, and Hybrid Diffusion},
   author  = {Jutras-Dub{\'e}, Pascal and Pynadath, Patrick and Lu, Jeremy and Gao, Yuan and Zhang, Ruqi},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2607.10951},
   year    = {2026}
 }
 ```
